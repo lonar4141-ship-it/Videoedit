@@ -7,32 +7,38 @@
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--tx:#1c1e21;--mu:#6b7280;--ac:#4f46e5;--bd:#e3e5e9;--tm:#10b981}
 @media(prefers-color-scheme:dark){:root{--bg:#121318;--card:#1c1d24;--tx:#eceef2;--mu:#9aa0ac;--ac:#818cf8;--bd:#2d2f38}}
-*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
 header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
 header h1{font-size:17px;margin:0;flex:1;min-width:150px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;padding:16px;max-width:1400px;margin:0 auto;align-items:start}
-@media(max-width:960px){.layout{grid-template-columns:1fr}}
-@media(min-width:961px){aside{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;padding-right:2px}}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr) 340px;gap:14px;padding:14px;max-width:1700px;margin:0 auto;align-items:start}
+@media(max-width:1150px){.layout{grid-template-columns:1fr}#L{order:3}#R{order:2}}
+@media(min-width:1151px){aside{position:sticky;top:64px;max-height:calc(100vh - 78px);overflow:auto}}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
 button,select,input{font:inherit;color:inherit}
-button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:7px 11px;cursor:pointer}
 button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}button:disabled{opacity:.45;cursor:default}
-input[type=number],select{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px;width:100px}select{width:auto}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.row:first-child{margin-top:0}.sp{flex:1}
-.mu{color:var(--mu);font-size:12px}.mono{font-family:ui-monospace,Consolas,monospace}
+input[type=number],select{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px;width:92px}select{width:auto;max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.sp{flex:1}
+.mu{color:var(--mu);font-size:12px;margin-top:6px}.mono{font-family:ui-monospace,Consolas,monospace}
 .stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;user-select:none}
 .stage video{width:100%;height:100%;object-fit:contain;pointer-events:none}
-#empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff}
+#empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .tm{position:absolute;color:#fff;background:rgba(0,0,0,.5);font:bold 20px 'DejaVu Sans Mono',ui-monospace,monospace;line-height:1;padding:.3em;cursor:move;touch-action:none;white-space:nowrap}
 .ctl{display:flex;gap:10px;align-items:center;margin:10px 0}.ctl input{flex:1}
 .tl{position:relative;height:40px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;overflow:hidden;cursor:pointer;touch-action:none}
 .seg{position:absolute;top:0;bottom:12px;color:#fff;font-size:12px;padding:3px 6px;overflow:hidden;opacity:.9;border-right:1px solid var(--card)}
 .s0{background:#6366f1}.s1{background:#0ea5e9}.s2{background:#f59e0b}.s3{background:#ec4899}
 #tbar{position:absolute;bottom:0;height:10px;background:var(--tm)}
+#sel{position:absolute;top:0;bottom:0;background:rgba(250,204,21,.35);border:1px solid #facc15;pointer-events:none}
 #ph{position:absolute;top:0;bottom:0;width:2px;background:#ef4444;pointer-events:none;transform:translateX(-1px)}
-.clip video{width:100%;max-height:130px;background:#000;border-radius:8px;margin-top:8px}
-.clip input[type=number]{width:84px}.name{font-weight:600;word-break:break-all}
+.tools{border-top:1px solid var(--bd);margin-top:12px;padding-top:6px}
+.tools input[type=number]{width:96px}
+.name{font-weight:600;word-break:break-all}
+.tr{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;margin:0 0 12px;padding:6px;border:1px dashed var(--bd);border-radius:8px}
+.tr input{width:64px!important}
 .drop{border:2px dashed var(--bd);text-align:center;padding:16px;cursor:pointer}.drop.on{border-color:var(--ac)}
+.blk{display:block;margin-top:8px}.chk label{margin-right:6px}
 #pbar{padding:8px 16px;background:var(--card);border-bottom:1px solid var(--bd)}progress{width:100%;height:10px}
 pre{white-space:pre-wrap;font-size:11px;color:var(--mu);max-height:160px;overflow:auto;margin:6px 0 0}
 dialog{width:min(720px,92vw);background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px}
@@ -49,39 +55,48 @@ dialog video{width:100%;border-radius:8px;background:#000}dialog::backdrop{backg
 <div id="pbar" hidden><progress id="pr" value="0" max="1"></progress><div class="mu" id="st"></div></div>
 
 <div class="layout">
+<aside id="L">
+  <div class="card">
+    <label><b><input type="checkbox" id="ton"> ⏱ Секундомер</b></label>
+    <div id="tset" hidden>
+      <label class="blk"><input type="checkbox" id="tall"> Показывать всё время (запускается только в указанное время)</label>
+      <div class="row"><label>Запуск, сек <input type="number" id="t0" step="0.001" min="0"></label><button class="g" id="t0b">= тут</button></div>
+      <div class="mu mono" id="t0f"></div>
+      <div class="row"><label>Стоп, сек <input type="number" id="t1" step="0.001" min="0"></label><button class="g" id="t1b">= тут</button></div>
+      <div class="mu mono" id="t1f"></div>
+      <div class="mu"><b>Что показывать</b></div>
+      <div class="row chk"><label><input type="checkbox" class="tu" data-i="0"> дни</label><label><input type="checkbox" class="tu" data-i="1" checked> часы</label><label><input type="checkbox" class="tu" data-i="2" checked> минуты</label><label><input type="checkbox" class="tu" data-i="3" checked> секунды</label><label><input type="checkbox" class="tu" data-i="4" checked> миллисекунды</label></div>
+      <label class="blk"><input type="checkbox" id="tlab"> С подписями (д ч м с мс)</label>
+      <div class="row"><label>Размер <input type="range" id="tz" min="3" max="20" value="7" style="width:90px"></label>
+        <label>Цвет <select id="tc"><option value="white">белый</option><option value="yellow">жёлтый</option><option value="red">красный</option><option value="lime">зелёный</option><option value="cyan">голубой</option></select></label></div>
+      <div class="mu">Пример: <span class="mono" id="tex"></span></div>
+      <div class="mu">Старшая единица считает без ограничения (минуты могут быть больше 60), скрытые единицы переходят в младшую. Если «Показывать всё время» выключено, секундомер виден только между запуском и стопом; если включено — стоит на нуле до запуска и замирает после стопа. Перетащите его по картинке. Время считается по итоговому видео.</div>
+    </div>
+  </div>
+</aside>
+
 <main>
   <div class="card">
     <div class="stage" id="stage"><video id="pv" playsinline></video>
       <div id="empty"><button id="add0">＋ Добавить видео</button></div>
-      <div class="tm" id="tm" hidden>0:00:00.000</div></div>
+      <div class="tm" id="tm" hidden>0</div></div>
     <div class="ctl"><button class="g" id="pp">▶</button><span id="tt" class="mono">0:00:00.000 / 0:00:00.000</span><input type="range" id="sc" min="0" max="0" value="0" step="1"></div>
-    <div class="tl" id="tl"><div id="segs"></div><div id="tbar" hidden></div><div id="ph"></div></div>
-    <div class="mu" style="margin-top:6px">Итоговое видео по порядку фрагментов. Зелёная полоса — время работы секундомера. Пробел — пуск/пауза.</div>
-  </div>
-
-  <div class="card">
-    <label><b><input type="checkbox" id="ton"> ⏱ Секундомер</b></label>
-    <div id="tset" hidden>
-      <div class="row">
-        <label>Появится (сек) <input type="number" id="t0" step="0.001" min="0" value="0"></label>
-        <button class="g" id="t0b">= тут</button><span class="mu mono" id="t0f"></span>
-      </div>
-      <div class="row">
-        <label>Исчезнет (сек) <input type="number" id="t1" step="0.001" min="0" value="0"></label>
-        <button class="g" id="t1b">= тут</button><span class="mu mono" id="t1f"></span>
-      </div>
-      <div class="row">
-        <label>Размер <input type="range" id="tz" min="3" max="20" value="7"></label>
-        <label>Цвет <select id="tc"><option value="white">белый</option><option value="yellow">жёлтый</option><option value="red">красный</option><option value="lime">зелёный</option><option value="cyan">голубой</option></select></label>
-      </div>
-      <div class="mu" style="margin-top:6px">Формат: часы:минуты:секунды.миллисекунды. «= тут» берёт время из положения красной линии. Перетащите секундомер по картинке, чтобы выбрать место. Миллисекунды обновляются каждый кадр (при 30 к/с шаг ≈33 мс, при 60 к/с ≈17 мс).</div>
+    <div class="tl" id="tl"><div id="segs"></div><div id="tbar" hidden></div><div id="sel" hidden></div><div id="ph"></div></div>
+    <div class="mu">Красная линия — текущий момент (пробел — пуск/пауза). Зелёная полоса — работа секундомера, жёлтая — выделение.</div>
+    <div class="tools">
+      <div class="row"><b>✂ Обрезка</b><span class="sp"></span><span class="mu" id="msg"></span><button class="g" id="undo">↶ Отменить</button></div>
+      <div class="row"><span class="mu">Выделение:</span><button class="g" id="mab">[ тут</button><input type="number" id="ma" step="0.001" min="0"><span>—</span><input type="number" id="mb" step="0.001" min="0"><button class="g" id="mbb">тут ]</button></div>
+      <div class="row"><button id="keep">✂ Обрезать начало и конец</button><button id="cutm">🗑 Вырезать выделенное</button></div>
+      <div class="mu">Поставьте красную линию на начало и нажмите «[ тут», потом на конец и «тут ]». «Обрезать начало и конец» оставит только выделенное, «Вырезать выделенное» уберёт этот кусок из середины.</div>
+      <div class="row"><span class="mu">Переход на месте реза:</span><select id="dt"></select><input type="number" id="dd" step="0.1" min="0.1" value="0.5" style="width:70px"><span class="mu">с</span></div>
     </div>
   </div>
 </main>
 
-<aside>
+<aside id="R">
   <div class="card drop" id="drop">＋ Добавить видео или перетащить сюда<input id="file" type="file" accept="video/*" multiple hidden></div>
   <div id="clips"></div>
+  <div class="mu" style="margin:0 0 10px">В плеере переходы показаны резко, в готовом видео они будут плавными.</div>
   <details class="card"><summary>Лог ffmpeg</summary><pre id="log"></pre></details>
 </aside>
 </div>
@@ -93,16 +108,31 @@ import { FFmpeg } from "./index.js";
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const P=n=>String(n).padStart(2,"0");
+const clip=(x,a,b)=>Math.min(Math.max(x,a),b);
 function fmt(s){const ms=Math.max(0,Math.floor(s*1000+.01));return `${Math.floor(ms/36e5)}:${P(Math.floor(ms/6e4)%60)}:${P(Math.floor(ms/1e3)%60)}.${String(ms%1000).padStart(3,"0")}`}
-let clips=[],uid=0,T=0,playing=false,idx=-1,ff=null,cur=null,prTotal=1,resUrl=null;
-const TM={fx:.03,fy:.05,t0:0,t1:null};
-const dur=c=>Math.max(0,c.end-c.start);
-const totalDur=()=>clips.reduce((a,c)=>a+dur(c),0);
-const t1v=()=>Math.min(TM.t1??totalDur(),totalDur());
-const offs=()=>{let a=0;return clips.map(c=>{const o=a;a+=dur(c);return o})};
+const TR=[["none","Нет (склейка)"],["fade","Плавное растворение"],["fadeblack","Через чёрный"],["fadewhite","Через белый"],["wipeleft","Шторка влево"],["wiperight","Шторка вправо"],["slideleft","Сдвиг влево"],["slideright","Сдвиг вправо"],["circleopen","Круг"],["radial","Радиально"],["pixelize","Пиксели"]];
+const trOpts=v=>TR.map(([k,n])=>`<option value="${k}"${k==v?" selected":""}>${n}</option>`).join("");
+$("dt").innerHTML=trOpts("none");
+let src=[],segs=[],uid=0,T=0,playing=false,idx=-1,ff=null,cur=null,prTotal=1,resUrl=null,hist=[],LY={S:[],d:[],total:0};
+const TM={fx:.03,fy:.05,t0:0,t1:null,u:[false,true,true,true,true]},M={a:null,b:null};
+const UN=[["д",864e5],["ч",36e5],["м",6e4],["с",1e3],["мс",1]];
+const dur=s=>Math.max(0,s.end-s.start),totalDur=()=>LY.total,t1v=()=>Math.min(TM.t1??LY.total,LY.total);
+const so=id=>src.find(s=>s.id==id);
 const pv=$("pv"),tm=$("tm"),stage=$("stage");
+function lay(){const S=[],d=[];let a=0;
+  segs.forEach((s,i)=>{const di=i&&s.tr.type!="none"?Math.max(0,Math.min(s.tr.dur,dur(s)/2,dur(segs[i-1])/2)):0;d.push(di);if(i)a=S[i-1]+dur(segs[i-1])-di;S.push(a)});
+  const n=segs.length;LY={S,d,total:n?S[n-1]+dur(segs[n-1]):0}}
+const msg=t=>{$("msg").textContent=t;if(t)setTimeout(()=>{if($("msg").textContent==t)$("msg").textContent=""},4000)};
 
-/* ---------- добавление ---------- */
+/* ---------- формат секундомера ---------- */
+function tp(){const l=UN.filter((_,i)=>TM.u[i]);return l.length?l:[UN[3]]}
+function compose(f){const l=tp(),lab=$("tlab").checked;
+  return l.map((u,k)=>{const w=k?String(l[k-1][1]/u[1]-1).length:1;
+    return (k?(lab?" ":(u[0]=="мс"&&l[k-1][0]=="с"?".":":")):"")+f(u,k,l,w)+(lab?u[0]:"")}).join("")}
+function fmtT(s){const ms=Math.floor(s*1000+.01);
+  return compose((u,k,l,w)=>String(k?Math.floor((ms%l[k-1][1])/u[1]):Math.floor(ms/u[1])).padStart(w,"0"))}
+
+/* ---------- добавление / склейка ---------- */
 $("drop").onclick=$("add0").onclick=()=>$("file").click();
 $("file").onchange=e=>add(e.target.files);
 for(const el of [$("drop"),stage]){
@@ -110,70 +140,123 @@ for(const el of [$("drop"),stage]){
   el.ondragleave=()=>$("drop").classList.remove("on");
   el.ondrop=e=>{e.preventDefault();$("drop").classList.remove("on");add(e.dataTransfer.files)};
 }
-function add(files){
+async function add(files){
+  snap();
   for(const f of files){if(!f.type.startsWith("video/"))continue;
-    clips.push({id:++uid,file:f,url:URL.createObjectURL(f),start:0,end:0,dur:0})}
-  $("file").value="";renderClips();
+    const url=URL.createObjectURL(f);
+    const d=await new Promise(r=>{const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>r(v.duration);v.onerror=()=>r(0);v.src=url});
+    if(!d||!isFinite(d)){URL.revokeObjectURL(url);continue}
+    const s={id:++uid,file:f,url,dur:d};src.push(s);segs.push({src:s.id,start:0,end:d,tr:{type:"none",dur:.5}});
+  }
+  $("file").value="";after();
 }
+function snap(){hist.push(JSON.stringify(segs));if(hist.length>50)hist.shift()}
+function undo(){const h=hist.pop();if(!h){msg("Нечего отменять");return}segs=JSON.parse(h);M.a=M.b=null;after()}
+$("undo").onclick=undo;
+function after(){renderSegs();refresh()}
+function renderSegs(){
+  $("clips").innerHTML=segs.map((s,i)=>(i?`<div class="tr" data-i="${i}">⇄ <select data-k="type">${trOpts(s.tr.type)}</select><input type="number" step="0.1" min="0.1" data-k="dur" value="${s.tr.dur}"><span class="mu">с</span></div>`:"")+
+    `<div class="card" data-i="${i}"><div class="row" style="margin:0"><span class="name">${i+1}. ${esc(so(s.src).file.name)}</span><span class="sp"></span>
+    <button class="g" data-a="up" ${i?"":"disabled"}>↑</button><button class="g" data-a="dn" ${i<segs.length-1?"":"disabled"}>↓</button><button class="g" data-a="rm">✕</button></div>
+    <div class="mu mono">${fmt(s.start)} – ${fmt(s.end)} · ${fmt(dur(s))}</div></div>`).join("");
+}
+$("clips").onclick=e=>{const a=e.target.dataset.a,c=e.target.closest("[data-i]");if(!a||!c)return;const i=+c.dataset.i;snap();
+  if(a=="up")[segs[i-1],segs[i]]=[segs[i],segs[i-1]];
+  if(a=="dn")[segs[i+1],segs[i]]=[segs[i],segs[i+1]];
+  if(a=="rm"){segs.splice(i,1);if(!segs.length){pause();delete pv.dataset.cid;pv.removeAttribute("src")}}
+  after()};
+$("clips").onchange=e=>{const k=e.target.dataset.k,c=e.target.closest(".tr");if(!k||!c)return;snap();
+  const t=segs[+c.dataset.i].tr;if(k=="type")t.type=e.target.value;else t.dur=Math.max(.1,+e.target.value||.5);refresh()};
 
 /* ---------- плеер итогового видео ---------- */
 function loadClip(i,local,cb){
-  const c=clips[i];idx=i;
-  const set=()=>{pv.currentTime=c.start+local;cb&&cb()};
-  if(pv.dataset.cid!=c.id){pv.dataset.cid=c.id;pv.src=c.url;pv.addEventListener("loadedmetadata",set,{once:true})}
+  const s=segs[i],o=so(s.src);idx=i;
+  const set=()=>{pv.currentTime=s.start+local;cb&&cb()};
+  if(pv.dataset.cid!=o.id){pv.dataset.cid=o.id;pv.src=o.url;pv.addEventListener("loadedmetadata",set,{once:true})}
   else if(pv.readyState>=1)set();else pv.addEventListener("loadedmetadata",set,{once:true});
 }
 function seek(t){
-  const D=totalDur();T=Math.min(Math.max(0,t),D);
-  if(clips.length){let a=0,i=0;for(;i<clips.length-1;i++){const d=dur(clips[i]);if(T<a+d)break;a+=d}
-    loadClip(i,Math.min(T-a,dur(clips[i])),()=>{if(playing)pv.play().catch(()=>{})})}
+  T=clip(t,0,LY.total);
+  if(segs.length){let i=0;while(i<segs.length-1&&LY.S[i+1]<=T)i++;
+    loadClip(i,clip(T-LY.S[i],0,dur(segs[i])),()=>{if(playing)pv.play().catch(()=>{})})}
   draw();
 }
-function play(){if(!clips.length)return;if(T>=totalDur()-.01)seek(0);playing=true;pv.play().catch(()=>{});$("pp").textContent="⏸";requestAnimationFrame(tick)}
+function play(){if(!segs.length)return;if(T>=LY.total-.01)seek(0);playing=true;pv.play().catch(()=>{});$("pp").textContent="⏸";requestAnimationFrame(tick)}
 function pause(){playing=false;pv.pause();$("pp").textContent="▶"}
 function tick(){
   if(!playing)return;
-  const c=clips[idx];
-  if(c&&pv.readyState>=2){
-    const lt=pv.currentTime-c.start;
-    if(lt>=dur(c)-.015||pv.ended){
-      if(idx+1<clips.length){loadClip(idx+1,0,()=>pv.play().catch(()=>{}));T=offs()[idx]}
-      else{T=totalDur();pause();draw();return}
-    }else{T=offs()[idx]+Math.max(0,lt);draw()}
+  const s=segs[idx];
+  if(s&&pv.readyState>=2){
+    const t=LY.S[idx]+pv.currentTime-s.start,last=idx+1>=segs.length;
+    if(last?pv.currentTime>=s.end-.015||pv.ended:t>=LY.S[idx+1]-.01){
+      if(!last){const l=Math.max(0,t-LY.S[idx+1]);loadClip(idx+1,l,()=>pv.play().catch(()=>{}));T=LY.S[idx]}
+      else{T=LY.total;pause();draw();return}
+    }else{T=t;draw()}
   }
   requestAnimationFrame(tick);
 }
 $("pp").onclick=()=>playing?pause():play();
 $("sc").oninput=e=>seek(+e.target.value/1000);
-document.addEventListener("keydown",e=>{if(e.code=="Space"&&!/INPUT|SELECT|BUTTON|VIDEO|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$("pp").click()}});
+document.addEventListener("keydown",e=>{
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.code=="Space"&&e.target.tagName!="BUTTON"){e.preventDefault();$("pp").click()}
+  if(e.code=="KeyZ"&&(e.ctrlKey||e.metaKey)){e.preventDefault();undo()}});
 
 /* ---------- таймлайн ---------- */
 function draw(){
-  const D=totalDur();
+  const D=LY.total;
   $("sc").max=Math.round(D*1000);$("sc").value=Math.round(T*1000);
   $("tt").textContent=fmt(T)+" / "+fmt(D);
   $("ph").style.left=(D?T/D*100:0)+"%";
-  const on=$("ton").checked,a=TM.t0,act=T>=a&&T<=t1v();
-  tm.hidden=!on;tm.style.opacity=act?1:.35;tm.textContent=fmt(act?T-a:0);
+  const a=TM.t0,b=t1v();
+  tm.hidden=!$("ton").checked;
+  tm.style.opacity=($("tall").checked||(T>=a&&T<=b))?1:.3;
+  tm.textContent=fmtT(clip(T-a,0,Math.max(0,b-a)));
 }
 function renderTL(){
-  const D=totalDur(),o=offs();
-  $("segs").innerHTML=clips.map((c,i)=>`<div class="seg s${i%4}" style="left:${D?o[i]/D*100:0}%;width:${D?dur(c)/D*100:0}%" title="${esc(c.file.name)}">${i+1}</div>`).join("");
+  const D=LY.total;
+  $("segs").innerHTML=segs.map((s,i)=>`<div class="seg s${i%4}" style="left:${D?LY.S[i]/D*100:0}%;width:${D?dur(s)/D*100:0}%">${i+1}</div>`).join("");
   const bar=$("tbar");bar.hidden=!$("ton").checked||!D;
   bar.style.left=(D?TM.t0/D*100:0)+"%";bar.style.width=(D?Math.max(0,t1v()-TM.t0)/D*100:0)+"%";
-  if(document.activeElement!==$("t0"))$("t0").value=TM.t0.toFixed(3);
-  if(document.activeElement!==$("t1"))$("t1").value=t1v().toFixed(3);
+  const sel=$("sel"),ok=D&&M.a!=null&&M.b!=null&&M.b>M.a;
+  sel.hidden=!ok;if(ok){sel.style.left=M.a/D*100+"%";sel.style.width=(M.b-M.a)/D*100+"%"}
+  const set=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v==null?"":v.toFixed(3)};
+  set("t0",TM.t0);set("t1",t1v());set("ma",M.a);set("mb",M.b);
   $("t0f").textContent=fmt(TM.t0);$("t1f").textContent=fmt(t1v());
-  $("go").disabled=!D;$("empty").hidden=clips.length>0;
+  $("tex").textContent=fmtT(3725.325);
+  $("go").disabled=!D;$("empty").hidden=segs.length>0;
 }
-function refresh(){renderTL();seek(T)}
+function refresh(){lay();renderTL();seek(T)}
 let scrub=false;const tl=$("tl");
-const tlSeek=e=>{const r=tl.getBoundingClientRect();seek((e.clientX-r.left)/r.width*totalDur())};
+const tlSeek=e=>{const r=tl.getBoundingClientRect();seek((e.clientX-r.left)/r.width*LY.total)};
 tl.onpointerdown=e=>{scrub=true;tl.setPointerCapture(e.pointerId);tlSeek(e)};
 tl.onpointermove=e=>{if(scrub)tlSeek(e)};tl.onpointerup=()=>{scrub=false};
 
+/* ---------- обрезка и вырезание ---------- */
+$("mab").onclick=()=>{M.a=T;if(M.b!=null&&M.b<=T)M.b=null;renderTL()};
+$("mbb").onclick=()=>{M.b=T;if(M.a!=null&&M.a>=T)M.a=null;renderTL()};
+$("ma").onchange=e=>{M.a=e.target.value===""?null:Math.max(0,+e.target.value);renderTL()};
+$("mb").onchange=e=>{M.b=e.target.value===""?null:Math.max(0,+e.target.value);renderTL()};
+const defTr=()=>({type:$("dt").value,dur:Math.max(.1,+$("dd").value||.5)});
+function rebuild(keep){
+  snap();const S=LY.S,n=segs.length,out=[];let prev=null;
+  for(const [x,y] of keep)for(let i=0;i<n;i++){
+    const s=segs[i],o0=S[i],o1=i<n-1?S[i+1]:S[i]+dur(s),a=Math.max(x,o0),b=Math.min(y,o1);
+    if(b-a<.05)continue;
+    const st=a<=o0+1e-6,en=b>=o1-1e-6;
+    out.push({src:s.src,start:s.start+(a-o0),end:en?s.end:s.start+(b-o0),tr:st&&prev&&prev.i==i-1&&prev.en?{...s.tr}:defTr()});
+    prev={i,en};
+  }
+  segs=out;M.a=M.b=null;lay();T=Math.min(T,LY.total);after();
+}
+const selOk=()=>{if(M.a==null||M.b==null||M.b-M.a<.05){msg("Сначала задайте начало и конец выделения");return false}return true};
+$("keep").onclick=()=>{if(selOk()){const a=M.a,b=Math.min(M.b,LY.total);rebuild([[a,b]]);seek(0)}};
+$("cutm").onclick=()=>{if(selOk()){const a=M.a,b=Math.min(M.b,LY.total);rebuild([[0,a],[b,LY.total]]);seek(Math.min(a,LY.total))}};
+
 /* ---------- секундомер ---------- */
 $("ton").onchange=()=>{$("tset").hidden=!$("ton").checked;renderTL();draw();requestAnimationFrame(fit)};
+$("tall").onchange=draw;$("tlab").onchange=()=>{renderTL();draw()};
+document.querySelectorAll(".tu").forEach(c=>c.onchange=()=>{TM.u[+c.dataset.i]=c.checked;renderTL();draw()});
 $("t0").onchange=e=>{TM.t0=Math.max(0,+e.target.value||0);if(TM.t1!=null&&TM.t1<=TM.t0)TM.t1=null;renderTL();draw()};
 $("t1").onchange=e=>{TM.t1=+e.target.value>0?+e.target.value:null;renderTL();draw()};
 $("t0b").onclick=()=>{TM.t0=T;if(TM.t1!=null&&TM.t1<=T)TM.t1=null;renderTL();draw()};
@@ -185,47 +268,16 @@ new ResizeObserver(fit).observe(stage);
 let drag=null;
 tm.onpointerdown=e=>{const r=tm.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top};tm.setPointerCapture(e.pointerId)};
 tm.onpointermove=e=>{if(!drag)return;const r=stage.getBoundingClientRect();
-  TM.fx=Math.min(Math.max(0,(e.clientX-drag.dx-r.left)/r.width),1-tm.offsetWidth/r.width);
-  TM.fy=Math.min(Math.max(0,(e.clientY-drag.dy-r.top)/r.height),1-tm.offsetHeight/r.height);fit()};
+  TM.fx=clip((e.clientX-drag.dx-r.left)/r.width,0,1-tm.offsetWidth/r.width);
+  TM.fy=clip((e.clientY-drag.dy-r.top)/r.height,0,1-tm.offsetHeight/r.height);fit()};
 tm.onpointerup=()=>{drag=null};
-
-/* ---------- список фрагментов ---------- */
-function renderClips(){
-  const box=$("clips");box.innerHTML="";
-  clips.forEach((c,i)=>{
-    const d=document.createElement("div");d.className="card clip";
-    d.innerHTML=`<div class="row"><span class="name">${i+1}. ${esc(c.file.name)}</span><span class="sp"></span>
-      <button class="g" data-a="up" ${i==0?"disabled":""}>↑</button><button class="g" data-a="dn" ${i==clips.length-1?"disabled":""}>↓</button><button class="g" data-a="rm">✕</button></div>
-      <video controls preload="metadata" src="${c.url}"></video>
-      <div class="row"><button class="g" data-a="ss" title="Начало = текущий кадр">[ тут</button>
-        <input type="number" step="0.001" min="0" data-f="start"> — <input type="number" step="0.001" min="0" data-f="end">
-        <button class="g" data-a="ee" title="Конец = текущий кадр">тут ]</button></div>
-      <div class="mu mono" data-i="info"></div>`;
-    const v=d.querySelector("video"),info=d.querySelector("[data-i]"),s=d.querySelector("[data-f=start]"),e=d.querySelector("[data-f=end]");
-    const upd=()=>{if(document.activeElement!==s)s.value=c.start.toFixed(3);if(document.activeElement!==e)e.value=c.end.toFixed(3);
-      info.textContent=`Фрагмент ${fmt(dur(c))} из ${fmt(c.dur)}`;refresh()};
-    v.onloadedmetadata=()=>{c.dur=v.duration;if(!c.end||c.end>c.dur)c.end=c.dur;upd()};
-    if(c.dur)upd();
-    v.ontimeupdate=()=>{if(c.end&&v.currentTime>c.end&&!v.paused)v.pause()};
-    s.onchange=()=>{c.start=Math.min(Math.max(0,+s.value),c.end);upd();v.currentTime=c.start};
-    e.onchange=()=>{c.end=Math.min(c.dur,Math.max(c.start,+e.value));upd();v.currentTime=Math.max(c.start,c.end-.5)};
-    d.onclick=ev=>{const a=ev.target.dataset.a;if(!a)return;
-      if(a=="ss"){c.start=Math.min(v.currentTime,c.end);upd()}
-      if(a=="ee"){c.end=Math.max(v.currentTime,c.start);upd()}
-      if(a=="up"){[clips[i-1],clips[i]]=[clips[i],clips[i-1]];renderClips()}
-      if(a=="dn"){[clips[i+1],clips[i]]=[clips[i],clips[i+1]];renderClips()}
-      if(a=="rm"){URL.revokeObjectURL(c.url);clips.splice(i,1);if(pv.dataset.cid==c.id){delete pv.dataset.cid;pv.removeAttribute("src")}renderClips()}};
-    box.appendChild(d);
-  });
-  refresh();
-}
 
 /* ---------- экспорт ---------- */
 async function load(){
   if(ff)return ff;
   ff=new FFmpeg();
   ff.on("log",({message})=>{const l=$("log");l.textContent+=message+"\n";l.scrollTop=l.scrollHeight});
-  ff.on("progress",({progress})=>{if(cur!=null)$("pr").value=(cur+Math.min(1,Math.max(0,progress)))/prTotal});
+  ff.on("progress",({progress})=>{if(cur!=null)$("pr").value=(cur+clip(progress,0,1))/prTotal});
   $("st").textContent="Загрузка ffmpeg (~30 МБ, один раз)…";
   await ff.load({coreURL:new URL("./ffmpeg-core.js",location.href).href,wasmURL:"https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm/ffmpeg-core.wasm"});
   return ff;
@@ -234,48 +286,61 @@ $("cl").onclick=()=>{$("dlg").close();$("rv").pause()};
 $("go").onclick=async()=>{
   pause();const btn=$("go");btn.disabled=true;$("log").textContent="";$("pbar").hidden=false;$("pr").value=0;
   try{
-    const ton=$("ton").checked,a=TM.t0,b=t1v();
-    if(ton&&b<=a)throw new Error("у секундомера «Исчезнет» должно быть больше, чем «Появится»");
+    lay();const ton=$("ton").checked,a=TM.t0,b=t1v(),n=segs.length;
+    if(ton&&b<=a)throw new Error("у секундомера «Стоп» должен быть позже «Запуска»");
     const f=await load(),[w,h]=$("res").value.split(":"),fps=$("fps").value;
-    prTotal=clips.length+1+(ton?1:0);
+    prTotal=n+1+(ton?1:0);
     const vf=`scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=${fps}`;
     const enc=["-c:v","libx264","-preset","ultrafast","-crf","26","-pix_fmt","yuv420p","-c:a","aac","-ar","44100","-ac","2"];
-    let list="";
-    for(let i=0;i<clips.length;i++){
-      cur=i;const c=clips[i];$("st").textContent=`Обработка фрагмента ${i+1} из ${clips.length}…`;
-      await f.writeFile(`in${i}`,new Uint8Array(await c.file.arrayBuffer()));
-      const d=dur(c).toFixed(3),ss=c.start.toFixed(3);
-      let code=await f.exec(["-ss",ss,"-i",`in${i}`,"-t",d,"-vf",vf,...enc,"-y",`p${i}.mp4`]);
-      if(code!==0)code=await f.exec(["-ss",ss,"-i",`in${i}`,"-f","lavfi","-i","anullsrc=r=44100:cl=stereo","-t",d,"-vf",vf,"-map","0:v:0","-map","1:a:0",...enc,"-y",`p${i}.mp4`]);
-      if(code!==0)throw new Error(`не удалось обработать «${c.file.name}»`);
-      await f.deleteFile(`in${i}`);list+=`file 'p${i}.mp4'\n`;
+    const wr=new Set();
+    for(let i=0;i<n;i++){
+      cur=i;const s=segs[i],o=so(s.src);$("st").textContent=`Обработка фрагмента ${i+1} из ${n}…`;
+      if(!wr.has(o.id)){await f.writeFile(`src${o.id}`,new Uint8Array(await o.file.arrayBuffer()));wr.add(o.id)}
+      const d=dur(s).toFixed(3),ss=s.start.toFixed(3),inp=`src${o.id}`;
+      let code=await f.exec(["-ss",ss,"-i",inp,"-t",d,"-vf",vf,...enc,"-y",`p${i}.mp4`]);
+      if(code!==0)code=await f.exec(["-ss",ss,"-i",inp,"-f","lavfi","-i","anullsrc=r=44100:cl=stereo","-t",d,"-vf",vf,"-map","0:v:0","-map","1:a:0",...enc,"-y",`p${i}.mp4`]);
+      if(code!==0)throw new Error(`не удалось обработать фрагмент ${i+1}`);
     }
-    cur=clips.length;$("st").textContent="Склейка…";
-    await f.writeFile("list.txt",list);
-    if(await f.exec(["-f","concat","-safe","0","-i","list.txt","-c","copy","-movflags","+faststart","-y","out.mp4"])!==0)throw new Error("ошибка склейки");
+    for(const id of wr)await f.deleteFile(`src${id}`).catch(()=>{});
+    cur=n;$("st").textContent="Склейка…";
+    let code;
+    if(!LY.d.some(d=>d>0)){
+      await f.writeFile("list.txt",segs.map((_,i)=>`file 'p${i}.mp4'`).join("\n")+"\n");
+      code=await f.exec(["-f","concat","-safe","0","-i","list.txt","-c","copy","-movflags","+faststart","-y","out.mp4"]);
+    }else{
+      const ins=[];segs.forEach((_,i)=>ins.push("-i",`p${i}.mp4`));
+      let fc="",vl="[0:v]",al="[0:a]",L=dur(segs[0]);
+      for(let i=1;i<n;i++){const d=LY.d[i],s=segs[i];
+        if(d>0){fc+=`${vl}[${i}:v]xfade=transition=${s.tr.type}:duration=${d.toFixed(3)}:offset=${(L-d).toFixed(3)}[v${i}];${al}[${i}:a]acrossfade=d=${d.toFixed(3)}[a${i}];`;L+=dur(s)-d}
+        else{fc+=`${vl}${al}[${i}:v][${i}:a]concat=n=2:v=1:a=1[v${i}][a${i}];`;L+=dur(s)}
+        vl=`[v${i}]`;al=`[a${i}]`}
+      code=await f.exec([...ins,"-filter_complex",fc.slice(0,-1),"-map",vl,"-map",al,"-c:v","libx264","-preset","ultrafast","-crf","26","-pix_fmt","yuv420p","-c:a","aac","-movflags","+faststart","-y","out.mp4"]);
+    }
+    if(code!==0)throw new Error("ошибка склейки");
     let outName="out.mp4";
     if(ton){
-      cur=clips.length+1;$("st").textContent="Добавление секундомера…";
+      cur=n+1;$("st").textContent="Добавление секундомера…";
       await f.writeFile("font.ttf",new Uint8Array(await (await fetch("./DejaVuSansMono-Bold.ttf")).arrayBuffer()));
       const W=+w,H=+h,fs=Math.round($("tz").value/100*H),pad=Math.round(fs*.3);
       const x=Math.round(TM.fx*W)+pad,y=Math.round(TM.fy*H)+pad;
-      const ms=`floor(max(t-${a},0)*1000+0.01)`;
-      const txt=`%{eif:floor(${ms}/3600000):d:1}:%{eif:mod(floor(${ms}/60000),60):d:2}:%{eif:mod(floor(${ms}/1000),60):d:2}.%{eif:mod(${ms},1000):d:3}`;
+      const E=`floor(clip(t-${a},0,${(b-a).toFixed(3)})*1000+0.01)`;
+      const txt=compose((u,k,l,wd)=>`%{eif:${k?`floor(mod(${E},${l[k-1][1]})/${u[1]})`:`floor(${E}/${u[1]})`}:d:${wd}}`);
       await f.writeFile("t.txt",new TextEncoder().encode(txt));
-      const dt=`drawtext=fontfile=font.ttf:textfile=t.txt:x=${x}:y=${y}:fontsize=${fs}:fontcolor=${$("tc").value}:box=1:boxcolor=black@0.5:boxborderw=${pad}:enable='between(t,${a},${b})'`;
+      const en=$("tall").checked?"":`:enable='between(t,${a},${b})'`;
+      const dt=`drawtext=fontfile=font.ttf:textfile=t.txt:x=${x}:y=${y}:fontsize=${fs}:fontcolor=${$("tc").value}:box=1:boxcolor=black@0.5:boxborderw=${pad}${en}`;
       if(await f.exec(["-i","out.mp4","-vf",dt,"-c:v","libx264","-preset","ultrafast","-crf","26","-pix_fmt","yuv420p","-c:a","copy","-movflags","+faststart","-y","final.mp4"])!==0)throw new Error("не удалось добавить секундомер");
       outName="final.mp4";
     }
     const data=await f.readFile(outName);
-    for(let i=0;i<clips.length;i++)await f.deleteFile(`p${i}.mp4`).catch(()=>{});
+    for(let i=0;i<n;i++)await f.deleteFile(`p${i}.mp4`).catch(()=>{});
     if(resUrl)URL.revokeObjectURL(resUrl);
     resUrl=URL.createObjectURL(new Blob([data.buffer],{type:"video/mp4"}));
     $("pr").value=1;$("st").textContent="Готово!";
     $("rv").src=resUrl;$("dl").href=resUrl;$("dlg").showModal();
   }catch(e){$("st").textContent="Ошибка: "+e.message}
-  cur=null;btn.disabled=!totalDur();
+  cur=null;btn.disabled=!LY.total;
 };
-fit();draw();renderTL();
+fit();refresh();
 </script>
 </body>
 </html>
