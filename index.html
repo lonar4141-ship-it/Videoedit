@@ -185,9 +185,10 @@ $("go").onclick=async()=>{
       const W=+w,H=+h,fs=Math.round($("tz").value/100*H),pad=Math.round(fs*.3);
       const x=Math.round(T.fx*W)+pad,y=Math.round(T.fy*H)+pad;
       const t0=Math.max(0,+$("t0").value||0),t1=+$("t1").value||0,col=$("tc").value;
-      const el=`max(t-${t0}\\,0)`;
-      const txt=`%{eif\\:floor(${el}/60)\\:d\\:2}:%{eif\\:mod(floor(${el})\\,60)\\:d\\:2}.%{eif\\:floor(mod(${el}\\,1)*10)\\:d}`;
-      const dt=`drawtext=fontfile=font.ttf:text='${txt}':x=${x}:y=${y}:fontsize=${fs}:fontcolor=${col}:box=1:boxcolor=black@0.5:boxborderw=${pad}:enable='between(t,${t0},${t1})'`;
+      const el=`max(t-${t0},0)`;
+      const txt=`%{eif:floor(${el}/60):d:2}:%{eif:mod(floor(${el}),60):d:2}.%{eif:floor(mod(${el},1)*10):d}`;
+      await f.writeFile("t.txt",new TextEncoder().encode(txt));
+      const dt=`drawtext=fontfile=font.ttf:textfile=t.txt:x=${x}:y=${y}:fontsize=${fs}:fontcolor=${col}:box=1:boxcolor=black@0.5:boxborderw=${pad}:enable='between(t,${t0},${t1})'`;
       const c2=await f.exec(["-i","out.mp4","-vf",dt,"-c:v","libx264","-preset","ultrafast","-crf","26","-pix_fmt","yuv420p","-c:a","copy","-movflags","+faststart","-y","final.mp4"]);
       if(c2!==0)throw new Error("Не удалось добавить секундомер");
       outName="final.mp4";
